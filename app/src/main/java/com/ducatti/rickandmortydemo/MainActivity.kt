@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.ducatti.rickandmortydemo.ui.LoginScreenRoute
 import com.ducatti.rickandmortydemo.ui.characters.CharactersScreenRoute
 import com.ducatti.rickandmortydemo.ui.theme.RickAndMortyTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,10 +26,10 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(
                         navController = navController,
-                        startDestination = CharactersScreenRoute,
-                        modifier = Modifier.padding(innerPadding)
+                        startDestination = LoginScreenRoute,
+                        modifier = Modifier.padding(innerPadding),
                     ) {
-                        navGraph()
+                        navGraph(navController)
                     }
                 }
             }
